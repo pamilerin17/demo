@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>AI Tourism Compatibility Framework | Explicit Preference Matching</title>
+  <style>
+    /* ===== COLOR SYSTEM – REPLACE THESE WITH YOUR FIGMA PALETTE ===== */
+    :root {
+      --primary-dark: #1e3a5f;     /* deep navy – headers, buttons */
+      --primary-light: #eef4fa;    /* very light blue – backgrounds */
+      --accent: #c17b4c;           /* terracotta / warm accent – highlights, tags */
+      --text-dark: #2c3e2f;        /* dark green‑grey for body text */
+      --text-soft: #4a5b4e;        /* secondary text */
+      --card-bg: #ffffff;          /* white for cards */
+      --border-light: #dce5e0;     /* subtle borders */
+      --success: #2a7a4b;          /* confirmation / match score */
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      background-color: var(--primary-light);
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--primary-dark);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+      color: var(--primary-dark);
+    }
+
+    .subhead {
+      font-size: 1.2rem;
+      color: var(--text-soft);
+      max-width: 720px;
+      margin-bottom: 2rem;
+    }
+
+    /* ===== BUTTONS & LINKS ===== */
+    .btn {
+      display: inline-block;
+      background-color: var(--primary-dark);
+      color: white;
+      padding: 0.75rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      opacity: 0.9;
+    }
+
+    /* ===== CARDS & GRID ===== */
+    .card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 1.8rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      border: 1px solid var(--border-light);
+      transition: 0.1s linear;
+    }
+
+    .grid-2, .grid-3 {
+      display: grid;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+    /* ===== TAGS ===== */
+    .tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 0.3rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+      border: 1px solid var(--border-light);
+    }
+
+    .badge-score {
+      background: var(--success);
+      color: white;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+    }
+
+    .hero .btn {
+      margin-top: 1rem;
+      font-size: 1.1rem;
+      padding: 0.8rem 2rem;
+    }
+
+    /* ===== AI EXPLANATION BOX ===== */
+    .ai-transparency {
+      background: var(--primary-light);
+      border-left: 6px solid var(--accent);
+      padding: 1.5rem;
+      border-radius: 20px;
+      margin: 2rem 0;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 800px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Hero Section -->
+  <div class="hero">
+    <h1>AI Tourism Compatibility<br>Framework</h1>
+    <div class="subhead">
+      Match tourists with local guides using <strong>explicit preferences</strong> – not behavioural prediction.  
+      Transparent AI, compatibility scores, and full control over your criteria.
+    </div>
+    <a href="#" class="btn btn-accent" id="startMatchingBtn">✨ Start matching →</a>
+    <div style="margin-top: 1.2rem; font-size: 0.85rem; color: var(--text-soft);">
+      No booking, no payments — only compatibility logging
+    </div>
+  </div>
+
+  <!-- Key features / How it works -->
+  <div class="ai-transparency">
+    <strong>🧠 How AI matching works here:</strong> You answer structured questions (interests, travel style, personality, budget).  
+    The system compares them <strong>explicitly</strong> with guide profiles. Every match includes a “why this match” explanation and a percentage score.
+  </div>
+
+  <h2>Why compatibility first?</h2>
+  <div class="grid-3">
+    <div class="card">
+      <h3>📋 Explicit preference modelling</h3>
+      <p>No hidden tracking. You choose from clear categories: <span class="tag">History</span> <span class="tag">Street food</span> <span class="tag">Flexible travel</span> <span class="tag">Budget $$</span>.</p>
+    </div>
+    <div class="card">
+      <h3>🎯 Compatibility scores (0–100%)</h3>
+      <p>Each guide gets a transparent match score. Example: <span class="badge-score">92% match</span> based on shared interests & travel style.</p>
+    </div>
+    <div class="card">
+      <h3>🔍 “Why this match” logic</h3>
+      <p>Every guide profile shows a detailed breakdown: <em>“Your love for street food aligns with guide’s culinary tours.”</em></p>
+    </div>
+  </div>
+
+  <!-- Preview of the 10-step flow (academic / clean) -->
+  <h2>Transparent matching flow</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>1. Welcome & intro</h3>
+      <p>Learn about the AI tourism compatibility framework.</p>
+      <h3>2. Profile creation</h3>
+      <p>Basic info (name, language, travel experience).</p>
+      <h3>3. ⭐ Preference input (core)</h3>
+      <p>Interests, travel style, personality, budget.</p>
+      <h3>4. AI processing</h3>
+      <p>System analyses and matches preferences explicitly.</p>
+    </div>
+    <div class="card">
+      <h3>5. Compatibility results</h3>
+      <p>Local guides with % match scores.</p>
+      <h3>6. Ranked guides</h3>
+      <p>Ordered list based on score.</p>
+      <h3>7. Guide profile + “why”</h3>
+      <p>Detailed match explanation.</p>
+      <h3>8–10. Decision, modify, confirm</h3>
+      <p>Select guide, edit preferences, log interaction.</p>
+    </div>
+  </div>
+
+  <!-- Call to action with note about academic use -->
+  <div style="background: var(--card-bg); border-radius: 32px; padding: 2rem; margin: 2rem 0; text-align: center; border: 1px solid var(--border-light);">
+    <h3 style="margin-bottom: 0.5rem;">Ready to experience explicit AI matching?</h3>
+    <p style="margin-bottom: 1.5rem; color: var(--text-soft);">No sign‑up required. The system logs your preferences only to generate compatibility.</p>
+    <a href="#" class="btn" id="secondaryStartBtn">Begin compatibility check →</a>
+    <div style="margin-top: 1rem; font-size: 0.75rem;">Academic demonstrator – no booking, no payments, no maps.</div>
+  </div>
+
+  <!-- Footer with color note -->
+  <footer style="margin-top: 3rem; border-top: 1px solid var(--border-light); padding-top: 1.5rem; text-align: center; font-size: 0.8rem; color: var(--text-soft);">
+    AI Tourism Compatibility Framework – explicit preference modelling<br>
+    <span style="font-family: monospace;">🎨 Replace CSS variables ( :root ) with your Figma color palette: primary-dark, accent, primary-light, etc.</span>
+  </footer>
+</div>
+
+<script>
+  // Simulate linking to the first screen of the 10-screen flow (for prototype demonstration)
+  document.getElementById('startMatchingBtn')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    alert('In a full prototype, this would open Screen 1 (Welcome Screen).\n\nYou can now implement the 10 screens using the same color palette.');
+  });
+  document.getElementById('secondaryStartBtn')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    alert('Transition to the first screen: Welcome – AI Tourism Compatibility Framework.\n\nContinue building the remaining 9 screens with the same design system.');
+  });
+</script>
+
+</body>
+</html>
